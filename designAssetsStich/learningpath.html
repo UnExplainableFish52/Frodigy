@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frodigy — Learning Paths</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0060AC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#60A5FA',
+        'light-on-primary-container': '#003A6B',
+        'light-secondary': '#006C4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#64F9BC',
+        'light-on-secondary-container': '#00714E',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D19900',
+        'light-on-tertiary-container': '#4B3500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F1',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-surface-variant': '#DDE2F0',
+        'light-on-surface-variant': '#414751',
+        'light-outline': '#717783',
+        'light-outline-variant': '#C1C7D3',
+        'light-inverse-surface': '#2E3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#A4C9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A4C9FF',
+        'dark-on-primary': '#00315D',
+        'dark-primary-container': '#60A5FA',
+        'dark-on-primary-container': '#003A6B',
+        'dark-secondary': '#45DFA4',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#00BD85',
+        'dark-on-secondary-container': '#00452E',
+        'dark-tertiary': '#FABD34',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#D19900',
+        'dark-on-tertiary-container': '#4B3500',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101319',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#101319',
+        'dark-surface-dim': '#101319',
+        'dark-surface-bright': '#363940',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E1E2EB',
+        'dark-surface-variant': '#414751',
+        'dark-on-surface-variant': '#C1C7D3',
+        'dark-outline': '#8B919D',
+        'dark-outline-variant': '#414751',
+        'dark-inverse-surface': '#E1E2EB',
+        'dark-inverse-on-surface': '#2E3037',
+        'dark-inverse-primary': '#0060AC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'gh-canvas': '#0d1117',
+        'gh-border': '#30363d',
+        'gh-muted': '#8b949e',
+        'gh-level-0': '#161b22',
+        'gh-level-1': '#0e4429',
+        'gh-level-2': '#006d32',
+        'gh-level-3': '#26a641',
+        'gh-level-4': '#39d353',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13.5px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Horizontal Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-[1400px] mx-auto px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#overview" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded px-gutter-xs py-gutter-xs">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M8 16V8H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="14.5" cy="14.5" r="2" fill="currentColor"></circle>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight">Frodigy</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xs">
+            <a href="#overview" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="#learning-paths" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">route</span>
+              <span data-design-text-token="label-lg">Learning Paths</span>
+            </a>
+            <a href="#tasks" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Tasks</span>
+            </a>
+            <a href="#journal" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Journal</span>
+            </a>
+            <a href="#progress" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+              <span data-design-text-token="label-lg">Progress</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-outline dark:hover:border-dark-outline transition-colors duration-state-change ease-state-change min-w-[210px]" aria-label="Open command palette">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Search or jump...</span>
+            </span>
+            <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+K</kbd>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">New Task</span>
+          </button>
+
+          <button type="button" aria-label="Start 25-minute Pomodoro focus session" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">25:00</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open application settings" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Learning Paths Workspace -->
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Path Switcher Bar -->
+      <section aria-label="Learning Path Switcher" class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Learning Paths">
+          <button type="button" role="tab" aria-selected="true" data-path="cybersecurity" class="path-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-md">Cybersecurity</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-path="network" class="path-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lan</span>
+            <span data-design-text-token="label-md">Network Engineering</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-path="linux" class="path-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-md">Linux Mastery</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-path="university" class="path-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-md">University Studies</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Rename Path</span>
+          </button>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">New Path</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Path Header Card -->
+      <section aria-label="Active Path Overview" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" id="active-path-title" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Cybersecurity</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary">Active Path</span>
+          </div>
+          <p data-design-text-token="body-md" id="active-path-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            CompTIA Security+, defensive traffic analysis, and practical malware reverse-engineering foundations.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm lg:pl-gutter-lg lg:border-l lg:border-light-outline-variant lg:dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Path completion</span>
+            <span data-design-text-token="mono-sm" id="active-path-pct" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">68% · 11 / 16 milestones</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+            <div id="active-path-bar" class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 68%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3 long-term · 3 short-term · 3 recurring</span>
+            <button type="button" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md hover:underline">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-md">Add Goal</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Goal Categories Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- Long-Term Goals (1+ Month) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">flag</span>
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Long-Term Goals</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1 month or longer</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Add long-term goal" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            </button>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Earn CompTIA Security+ certification</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums shrink-0">68%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 68%;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3 / 5 milestones</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Due Mar 15</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Develop intermediate malware analysis proficiency</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums shrink-0">40%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 40%;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2 / 5 milestones</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Due Apr 30</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Master packet and traffic analysis</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums shrink-0">55%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 55%;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 / 7 milestones</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Due Feb 28</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Short-Term Goals (< 30 Days) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">bolt</span>
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Short-Term Goals</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Under 30 days</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Add short-term goal" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            </button>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Complete Wireshark fundamentals</span>
+                </label>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary shrink-0">6d left</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pl-gutter-lg">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 / 5 subtasks done</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">80%</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Document five packet analysis exercises</span>
+                </label>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">12d left</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pl-gutter-lg">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3 / 5 exercises</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">60%</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant opacity-75">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through">Learn essential Vim commands</span>
+                </label>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary shrink-0">Done</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pl-gutter-lg">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Completed Dec 18</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">100%</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Recurring Goals -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">repeat</span>
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Recurring Goals</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Consistency &amp; cadence</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Add recurring goal" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            </button>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Practice Vim for 30 minutes</span>
+                </label>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums shrink-0">14d</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pl-gutter-lg">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily · 30m target</span>
+                <div class="flex items-center gap-gutter-xs" aria-label="Last 7 days consistency">
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Analyze network traffic</span>
+                </label>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums shrink-0">9d</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pl-gutter-lg">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily · 45m target</span>
+                <div class="flex items-center gap-gutter-xs" aria-label="Last 7 days consistency">
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-secondary dark:bg-dark-secondary"></span>
+                  <span class="w-2 h-2 rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant opacity-80">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <label class="flex items-start gap-gutter-sm cursor-pointer">
+                  <input type="checkbox" checked class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through">Review learning progress weekly</span>
+                </label>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums shrink-0">4w</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pl-gutter-lg">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weekly · 20m target</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Completed this week</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var data = {
+        cybersecurity: {
+          title: 'Cybersecurity',
+          desc: 'CompTIA Security+, defensive traffic analysis, and practical malware reverse-engineering foundations.',
+          pct: '68% \u00b7 11 / 16 milestones',
+          width: '68%'
+        },
+        network: {
+          title: 'Network Engineering',
+          desc: 'TCP/IP internals, Wireshark deep packet inspection, routing protocols, and subnet architecture.',
+          pct: '54% \u00b7 7 / 13 milestones',
+          width: '54%'
+        },
+        linux: {
+          title: 'Linux Mastery',
+          desc: 'System administration, systemd services, shell scripting, Vim fluency, and kernel hardening.',
+          pct: '82% \u00b7 14 / 17 milestones',
+          width: '82%'
+        },
+        university: {
+          title: 'University Studies',
+          desc: 'Operating Systems, Computer Networks, Discrete Mathematics, and semester exam preparation.',
+          pct: '61% \u00b7 8 / 13 milestones',
+          width: '61%'
+        }
+      };
+
+      var tabs = document.querySelectorAll('.path-tab');
+      var titleEl = document.getElementById('active-path-title');
+      var descEl = document.getElementById('active-path-desc');
+      var pctEl = document.getElementById('active-path-pct');
+      var barEl = document.getElementById('active-path-bar');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'path-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'path-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+          var d = data[tab.getAttribute('data-path')];
+          if (d) {
+            titleEl.textContent = d.title;
+            descEl.textContent = d.desc;
+            pctEl.textContent = d.pct;
+            barEl.style.width = d.width;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

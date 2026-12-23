@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frodigy — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0060AC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#60A5FA',
+        'light-on-primary-container': '#003A6B',
+        'light-secondary': '#006C4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#64F9BC',
+        'light-on-secondary-container': '#00714E',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D19900',
+        'light-on-tertiary-container': '#4B3500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE2',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FC',
+        'light-surface-container': '#ECEDF6',
+        'light-surface-container-high': '#E6E8F1',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#191C22',
+        'light-surface-variant': '#DDE2F0',
+        'light-on-surface-variant': '#414751',
+        'light-outline': '#717783',
+        'light-outline-variant': '#C1C7D3',
+        'light-inverse-surface': '#2E3037',
+        'light-inverse-on-surface': '#EFF0F9',
+        'light-inverse-primary': '#A4C9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A4C9FF',
+        'dark-on-primary': '#00315D',
+        'dark-primary-container': '#60A5FA',
+        'dark-on-primary-container': '#003A6B',
+        'dark-secondary': '#45DFA4',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#00BD85',
+        'dark-on-secondary-container': '#00452E',
+        'dark-tertiary': '#FABD34',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#D19900',
+        'dark-on-tertiary-container': '#4B3500',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101319',
+        'dark-on-background': '#E1E2EB',
+        'dark-surface': '#101319',
+        'dark-surface-dim': '#101319',
+        'dark-surface-bright': '#363940',
+        'dark-surface-container-lowest': '#0B0E14',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2026',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E1E2EB',
+        'dark-surface-variant': '#414751',
+        'dark-on-surface-variant': '#C1C7D3',
+        'dark-outline': '#8B919D',
+        'dark-outline-variant': '#414751',
+        'dark-inverse-surface': '#E1E2EB',
+        'dark-inverse-on-surface': '#2E3037',
+        'dark-inverse-primary': '#0060AC',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'gh-canvas': '#0d1117',
+        'gh-border': '#30363d',
+        'gh-muted': '#8b949e',
+        'gh-level-0': '#161b22',
+        'gh-level-1': '#0e4429',
+        'gh-level-2': '#006d32',
+        'gh-level-3': '#26a641',
+        'gh-level-4': '#39d353',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13.5px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Midnight Charcoal + Electric Blue */
+    html[data-frodigy-theme="midnight-charcoal"] body,
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:bg-dark-surface {
+      background-color: #0B0E14 !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:bg-dark-surface-container-low {
+      background-color: #131822 !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:bg-dark-surface-container {
+      background-color: #18202E !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:bg-dark-surface-container-high {
+      background-color: #1F293B !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:bg-dark-surface-container-lowest {
+      background-color: #080A0F !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:border-dark-outline-variant {
+      border-color: #283548 !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:text-dark-on-surface {
+      color: #F1F5F9 !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:text-dark-on-surface-variant {
+      color: #CBD5E1 !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:text-dark-primary {
+      color: #38BDF8 !important;
+    }
+    html[data-frodigy-theme="midnight-charcoal"] .dark\:bg-dark-primary {
+      background-color: #3B82F6 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* OLED Pure Black + High-Contrast Emerald */
+    html[data-frodigy-theme="oled-emerald"] body,
+    html[data-frodigy-theme="oled-emerald"] .dark\:bg-dark-surface {
+      background-color: #000000 !important;
+      color: #F8FAFC !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:bg-dark-surface-container-low {
+      background-color: #070A09 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:bg-dark-surface-container {
+      background-color: #0D1311 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:bg-dark-surface-container-high {
+      background-color: #131C18 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:bg-dark-surface-container-lowest {
+      background-color: #000000 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:border-dark-outline-variant {
+      border-color: #1F2D27 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:text-dark-on-surface {
+      color: #F8FAFC !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:text-dark-on-surface-variant {
+      color: #CBD5E1 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:text-dark-primary,
+    html[data-frodigy-theme="oled-emerald"] .dark\:text-dark-secondary {
+      color: #34D399 !important;
+    }
+    html[data-frodigy-theme="oled-emerald"] .dark\:bg-dark-primary {
+      background-color: #10B981 !important;
+      color: #022C22 !important;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container dark:selection:bg-dark-primary-container selection:text-light-on-primary-container dark:selection:text-dark-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Global Horizontal Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-[1400px] mx-auto px-gutter-lg h-14 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#overview" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded px-gutter-xs py-gutter-xs">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M8 16V8H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="14.5" cy="14.5" r="2" fill="currentColor"></circle>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight">Frodigy</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xs">
+            <a href="#overview" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="#learning-paths" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+              <span data-design-text-token="label-lg">Learning Paths</span>
+            </a>
+            <a href="#tasks" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Tasks</span>
+            </a>
+            <a href="#journal" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Journal</span>
+            </a>
+            <a href="#progress" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+              <span data-design-text-token="label-lg">Progress</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-between gap-gutter-md px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-light-outline dark:hover:border-dark-outline transition-colors duration-state-change ease-state-change min-w-[210px]" aria-label="Open command palette">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Search or jump...</span>
+            </span>
+            <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl+K</kbd>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">New Task</span>
+          </button>
+
+          <button type="button" aria-label="Start 25-minute Pomodoro focus session" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">25:00</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-current="page" aria-label="Open application settings" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Settings Workspace -->
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Section Index (3 cols) -->
+      <aside aria-label="Settings Categories" class="lg:col-span-3 flex flex-col gap-gutter-xs p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs">Settings</h1>
+        <a href="#personalization" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md">Personalization</span>
+        </a>
+        <a href="#focus-sessions" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+          <span data-design-text-token="label-md">Focus Sessions</span>
+        </a>
+        <a href="#windows-integration" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">desktop_windows</span>
+          <span data-design-text-token="label-md">Windows Integration</span>
+        </a>
+        <a href="#data-management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+          <span data-design-text-token="label-md">Data Management</span>
+        </a>
+        <a href="#keyboard-shortcuts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard</span>
+          <span data-design-text-token="label-md">Keyboard Shortcuts</span>
+        </a>
+        <a href="#about-frodigy" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+          <span data-design-text-token="label-md">About Frodigy</span>
+        </a>
+      </aside>
+
+      <!-- Right Settings Content (9 cols) -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+
+        <!-- Personalization -->
+        <section id="personalization" class="flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Personalization</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Preferred name</span>
+              <input type="text" value="Loki" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Date of birth (Day 1)</span>
+              <input type="date" value="2005-07-24" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Appearance theme</span>
+              <select id="appearance-theme-select" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <option value="dark-default" selected>Dark (Default)</option>
+                <option value="midnight-charcoal">Midnight Charcoal (Electric Blue)</option>
+                <option value="oled-emerald">OLED Pure Black (Emerald)</option>
+                <option value="light">Light</option>
+                <option value="system">Follow Windows 11</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant" role="radiogroup" aria-label="Dark theme presets">
+            <button type="button" data-theme-preset="dark-default" aria-pressed="true" class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-primary dark:border-dark-primary text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Dark (Default)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Graphite &amp; sky blue</span>
+              </div>
+              <span class="flex items-center gap-1 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #101319;"></span>
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #191C22;"></span>
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #A4C9FF;"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-preset="midnight-charcoal" aria-pressed="false" class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-outline dark:hover:border-dark-outline text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Midnight Charcoal</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Deep slate &amp; electric blue</span>
+              </div>
+              <span class="flex items-center gap-1 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #0B0E14;"></span>
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #131822;"></span>
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #38BDF8;"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-preset="oled-emerald" aria-pressed="false" class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-outline dark:hover:border-dark-outline text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">OLED Pure Black</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">True black &amp; emerald</span>
+              </div>
+              <span class="flex items-center gap-1 shrink-0" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/20" style="background-color: #000000;"></span>
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #070A09;"></span>
+                <span class="w-2.5 h-2.5 rounded-full ring-1 ring-white/15" style="background-color: #34D399;"></span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Focus Sessions & Windows Integration (Side-by-Side) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <section id="focus-sessions" class="flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Focus Sessions</h2>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Focus (min)</span>
+                <input type="number" value="25" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Break (min)</span>
+                <input type="number" value="5" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm">
+              </label>
+            </div>
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Windows toast on session completion</span>
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary">
+            </label>
+          </section>
+
+          <section id="windows-integration" class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Windows 11 Integration</h2>
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Launch at Windows login</span>
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary">
+            </label>
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Close to system tray</span>
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary">
+            </label>
+            <label class="flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Background reminder service</span>
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary">
+            </label>
+          </section>
+        </div>
+
+        <!-- Data Management (Offline-First SQLite) -->
+        <section id="data-management" class="flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Data Management (Offline SQLite)</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">C:\Users\Loki\AppData\Local\Frodigy\frodigy.db</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span data-design-text-token="label-md">Open Directory</span>
+              </button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Create Backup</span>
+              </button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                <span data-design-text-token="label-md">Restore Backup</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Keyboard Shortcuts -->
+        <section id="keyboard-shortcuts" class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Keyboard Shortcuts</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Command palette</span>
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Ctrl+K</kbd>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Quick task creation</span>
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Ctrl+N</kbd>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Start 25m focus session</span>
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Ctrl+Shift+F</kbd>
+            </div>
+            <div class="flex items-center justify-between p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Switch primary views</span>
+              <kbd data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Ctrl+1..5</kbd>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Frodigy & App Updates -->
+        <section id="about-frodigy" class="flex flex-col gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm">
+              <div class="flex items-center justify-center w-10 h-10 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary">
+                  <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"></rect>
+                  <path d="M8 16V8H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="14.5" cy="14.5" r="2" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">About Frodigy</h2>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary tabular-nums">v1.4.2</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline-first personal command center for self-directed learning, deep focus, and daily consistency. Prodigy Level of Productivity.</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums">Developed by Frodigy Labs · Flutter for Windows 11 · Build 2026.12.22</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="update-status-dot" class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary shrink-0" aria-hidden="true"></span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">App Updates</span>
+                <span id="update-status-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Up to date · Last checked today at 12:06 AM</span>
+              </div>
+            </div>
+            <button id="check-updates-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md">Check for Updates</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var themeSelect = document.getElementById('appearance-theme-select');
+      var presetBtns = document.querySelectorAll('[data-theme-preset]');
+
+      function applyTheme(theme) {
+        var root = document.documentElement;
+        if (theme === 'light') {
+          root.classList.remove('dark');
+          root.removeAttribute('data-frodigy-theme');
+        } else {
+          root.classList.add('dark');
+          if (theme === 'midnight-charcoal' || theme === 'oled-emerald') {
+            root.setAttribute('data-frodigy-theme', theme);
+          } else {
+            root.removeAttribute('data-frodigy-theme');
+          }
+        }
+        if (themeSelect && themeSelect.value !== theme) {
+          themeSelect.value = theme;
+        }
+        presetBtns.forEach(function (b) {
+          var isMatch = b.getAttribute('data-theme-preset') === theme;
+          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            b.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant');
+            b.classList.add('border-light-primary', 'dark:border-dark-primary');
+          } else {
+            b.classList.remove('border-light-primary', 'dark:border-dark-primary');
+            b.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant');
+          }
+        });
+      }
+
+      if (themeSelect) {
+        themeSelect.addEventListener('change', function () {
+          applyTheme(themeSelect.value);
+        });
+      }
+      presetBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyTheme(b.getAttribute('data-theme-preset'));
+        });
+      });
+
+      var btn = document.getElementById('check-updates-btn');
+      var statusText = document.getElementById('update-status-text');
+      var statusDot = document.getElementById('update-status-dot');
+      if (!btn || !statusText || !statusDot) return;
+
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        statusDot.className = 'w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary shrink-0';
+        statusText.textContent = 'Checking for updates...';
+        setTimeout(function () {
+          statusDot.className = 'w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary shrink-0';
+          statusText.textContent = 'Frodigy v1.4.2 is up to date · Checked just now';
+          btn.disabled = false;
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,12 @@
+default_agent = "codex"
+workflow_plugin = "agtx-terse"
+base_branch = "main"
+worktree_dir = ".agtx/worktrees"
+branch_prefix = "agtx"
+skip_worktree = false
+
+[agents]
+research = "codex"
+planning = "codex"
+running = "codex"
+review = "codex"
